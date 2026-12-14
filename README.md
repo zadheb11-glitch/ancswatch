@@ -4,6 +4,10 @@ A small Wear OS app that shows **iPhone notifications (SMS, messengers, calls)**
 
 Keywords: Galaxy Watch iPhone notifications, Wear OS iOS notifications, ANCS Android, Galaxy Watch 4 with iPhone.
 
+![iPhone message shown on Galaxy Watch 4](docs/screenshot.jpg)
+
+*A message from an iPhone shown on a Galaxy Watch 4 (sender name blurred).*
+
 ## How it works
 
 - The watch advertises the ANCS service solicitation over BLE, so the iPhone connects to it.
