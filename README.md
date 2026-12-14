@@ -1,19 +1,53 @@
-# ANCS Watch (Galaxy Watch 4 / Wear OS)
+# ANCS Watch: iPhone notifications on Galaxy Watch 4 (Wear OS)
 
-Показывает на часах уведомления с iPhone (SMS, мессенджеры) через Apple ANCS по Bluetooth LE.
+A small Wear OS app that shows **iPhone notifications (SMS, messengers, calls)** on a **Samsung Galaxy Watch 4** over Bluetooth Low Energy, using Apple's **ANCS** (Apple Notification Center Service).
 
-## Сборка
-1. Android Studio -> Open -> папка ancswatch. Дождитесь Gradle Sync.
-2. На часах включите режим разработчика и отладку по Wi-Fi.
-3. В терминале: adb pair IP:PORT, затем adb connect IP:PORT.
-4. Выберите часы и нажмите Run.
+Keywords: Galaxy Watch iPhone notifications, Wear OS iOS notifications, ANCS Android, Galaxy Watch 4 with iPhone.
 
-## Первый запуск
-1. Откройте приложение на часах, нажмите «Старт» и дайте разрешения.
-2. На iPhone: Настройки -> Bluetooth, найдите часы в списке и нажмите на них.
-3. Подтвердите сопряжение и включите «Показывать уведомления».
-4. Отправьте на iPhone тестовое SMS.
+## How it works
 
-## Ограничения
-- Только чтение. Отвечать на сообщения через ANCS нельзя.
-- Если уведомления не приходят, отключите оптимизацию батареи для приложения.
+- The watch advertises the ANCS service solicitation over BLE, so the iPhone connects to it.
+- Once connected, the watch acts as an ANCS client: it subscribes to the Notification Source and Data Source characteristics and requests the title and message of each new notification.
+- Each notification is shown as a normal Wear OS notification.
+- A foreground service keeps the connection alive and reconnects after a drop. A boot receiver restarts it after the watch reboots.
+
+## Requirements
+
+- Galaxy Watch 4 (or another Wear OS 3+ watch, API 31+)
+- iPhone with Bluetooth on
+- Android Studio, to build and install the app
+
+## Build and install
+
+1. Open the project folder in Android Studio and wait for Gradle sync.
+2. On the watch: enable Developer options and Wireless debugging.
+3. In a terminal: `adb pair IP:PORT`, then `adb connect IP:PORT`.
+4. Select the watch and press Run.
+
+## First use
+
+1. Open the app on the watch, tap **Start**, and grant the permissions.
+2. On the iPhone: Settings, Bluetooth, tap the watch in the device list.
+3. Accept pairing and turn on **Show Notifications**.
+4. Send a test SMS to the iPhone.
+
+## Limitations
+
+- Read-only. ANCS does not allow replying to messages from the watch.
+- Galaxy Watch 4 officially supports Android phones only, so this is a workaround and may need re-pairing sometimes.
+- If notifications stop, disable battery optimization for the app.
+- Tested on one device only. Please open an issue if something does not work.
+
+## License
+
+MIT
+
+---
+
+## Кратко по-русски
+
+Приложение для Galaxy Watch 4 показывает на часах уведомления с iPhone (SMS, мессенджеры) через Apple ANCS по Bluetooth LE. Сборка: Android Studio, затем Run на часы. Откройте приложение, нажмите «Старт», на iPhone выберите часы в Настройки → Bluetooth и включите «Показывать уведомления». Только чтение, отвечать на сообщения нельзя.
+
+## خلاصه به فارسی
+
+این برنامه نوتیفیکیشن‌های آیفون (پیامک و پیام‌رسان‌ها) را از طریق Apple ANCS و Bluetooth LE روی Galaxy Watch 4 نشان می‌دهد. پروژه را در Android Studio باز کن و روی ساعت Run بزن. برنامه را باز کن، «Старт» را بزن، در آیفون به Settings و بعد Bluetooth برو، ساعت را انتخاب کن و «Show Notifications» را روشن کن. فقط خواندن ممکن است و نمی‌شود جواب داد.
